@@ -38,6 +38,7 @@ def ga(label, href, cls='text-link', attrs=''):
 
 def meta(title, description, route='', kind='website', jsonld=None):
     canonical=url(route)
+    guide_meta = '<link rel="alternate" type="text/plain" href="./llms.txt" title="AI醒觉社导读 / AI guide">' if not route else ''
     schemas='\n'.join('<script type="application/ld+json">'+json.dumps(o,ensure_ascii=False,separators=(',',':')).replace('<','\\u003c')+'</script>' for o in (jsonld or []))
     return f'''<!doctype html>
 <html lang="zh-CN" data-theme="light"><head>
@@ -45,7 +46,7 @@ def meta(title, description, route='', kind='website', jsonld=None):
 <meta name="theme-color" content="#f5f5f7"><meta name="color-scheme" content="light dark">
 <title>{e(title)}</title><meta name="description" content="{e(description)}">
 <meta name="author" content="AI醒觉社 · AI Awareness Club"><meta name="robots" content="index,follow,max-image-preview:large">
-<link rel="canonical" href="{e(canonical)}"><link rel="icon" type="image/svg+xml" href="{e(url('assets/icon.svg'))}">
+<link rel="canonical" href="{e(canonical)}">{guide_meta}<link rel="icon" type="image/svg+xml" href="{e(url('assets/icon.svg'))}">
 <meta property="og:site_name" content="AI醒觉社 · AI Awareness Club"><meta property="og:type" content="{e(kind)}">
 <meta property="og:title" content="{e(title)}"><meta property="og:description" content="{e(description)}">
 <meta property="og:url" content="{e(canonical)}"><meta property="og:image" content="{e(url('assets/club-cover.png'))}">
@@ -62,8 +63,9 @@ def meta(title, description, route='', kind='website', jsonld=None):
 <nav class="mobile-nav" id="mobile-nav" hidden aria-label="移动导航"><a href="{e(url('paths/'))}">学习路线</a><a href="{e(url('library/'))}">开源知识</a><a href="{e(url('about/'))}">关于社群</a><a href="{e(url('faq/'))}">常见问题</a><a href="{OFFICIAL}">了解社群 ↗</a><a href="{e(url('index.html'))}#contact">联系 Andy · 微信</a></nav></header>'''
 
 
-def footer():
-    return f'''<footer class="footer"><div class="footer-top"><div><div class="footer-symbol" aria-hidden="true">◌</div><h2>把知识交还给每一个<br>愿意行动的人。</h2><p>开放学习 · 保持判断 · 共同创造</p></div><div class="footer-links"><div><b>探索</b><a href="{url('paths/')}">学习路线</a><a href="{url('library/')}">公开知识</a><a href="{url('faq/')}">常见问题</a></div><div><b>官方入口</b><a href="https://metaver.vip/">Andy 官网 ↗</a><a href="https://www.a6no1.cn/">星觉科技官网 ↗</a><a href="https://metaver.vip/services">个人服务 ↗</a><a href="{url('pdf/ai-awareness-club-guide.pdf')}">公开指南 PDF ↓</a><a href="{OFFICIAL}">醒觉社社群 ↗</a><a href="{KB}">醒觉知识库 ↗</a></div><div><b>开源</b><a href="https://github.com/AIPMAndy/AI-Awareness-Club">GitHub 仓库 ↗</a><a href="https://github.com/AIPMAndy/AI-Awareness-Club/blob/main/CONTRIBUTING.md">参与共建 ↗</a></div></div></div>
+def footer(*, home_page=False):
+    guide_link = '<a href="./llms.txt">AI 导读</a>' if home_page else ''
+    return f'''<footer class="footer"><div class="footer-top"><div><div class="footer-symbol" aria-hidden="true">◌</div><h2>把知识交还给每一个<br>愿意行动的人。</h2><p>开放学习 · 保持判断 · 共同创造</p></div><div class="footer-links"><div><b>探索</b><a href="{url('paths/')}">学习路线</a><a href="{url('library/')}">公开知识</a><a href="{url('faq/')}">常见问题</a>{guide_link}</div><div><b>官方入口</b><a href="https://metaver.vip/">Andy 官网 ↗</a><a href="https://www.a6no1.cn/">星觉科技官网 ↗</a><a href="https://metaver.vip/services">个人服务 ↗</a><a href="{url('pdf/ai-awareness-club-guide.pdf')}">公开指南 PDF ↓</a><a href="{OFFICIAL}">醒觉社社群 ↗</a><a href="{KB}">醒觉知识库 ↗</a></div><div><b>开源</b><a href="https://github.com/AIPMAndy/AI-Awareness-Club">GitHub 仓库 ↗</a><a href="https://github.com/AIPMAndy/AI-Awareness-Club/blob/main/CONTRIBUTING.md">参与共建 ↗</a></div></div></div>
 <div class="footer-contact" aria-label="联系主理人 Andy"><div><span class="contact-eyebrow">DIRECT CONTACT · 主理人</span><p>有合作、求职或 AI 成长问题？直接联系 Andy。</p></div><div class="footer-contact-actions"><span class="wechat-identity">个人微信 <strong>{WECHAT_ID}</strong></span><button type="button" class="copy-wechat" data-copy-wechat="{WECHAT_ID}" aria-label="复制微信号 {WECHAT_ID}">复制微信号</button><a href="https://x.com/AIPMAndy" rel="me" class="contact-website">X @AIPMAndy ↗</a><a href="{PERSONAL_SITE}" class="contact-website" target="_blank" rel="noopener noreferrer">个人官网 metaver.vip <span aria-hidden="true">↗</span></a></div></div>
 <button class="page-share" type="button" data-share>分享本页</button><div class="footer-bottom"><span>© 2026 AI Awareness Club · 社群信息以<a href="{OFFICIAL}">官网</a>为准</span><span>独立学习项目 · 无广告追踪 · 内容不构成收益保证</span></div></footer><div id="notice" role="status" aria-live="polite"></div><dialog id="manual" aria-labelledby="manualTitle"><label><span id="manualTitle"></span><input readonly id="toCopy"></label><form method="dialog"><button id="dismiss">关闭</button></form></dialog><script src="{url('assets/app.js')}" defer></script></body></html>'''
 
@@ -140,7 +142,7 @@ def home():
 <div><span>个人微信</span> <strong>{WECHAT_ID}</strong>
 <button class="copy-wechat" type="button" data-copy-wechat="{WECHAT_ID}">复制微信号</button></div>
 </section></main>'''
-    return data+footer()
+    return data+footer(home_page=True)
 
 
 def library():
