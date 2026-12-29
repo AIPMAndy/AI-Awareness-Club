@@ -38,7 +38,7 @@ def ga(label, href, cls='text-link', attrs=''):
 
 def meta(title, description, route='', kind='website', jsonld=None):
     canonical=url(route)
-    guide_meta = '<link rel="alternate" type="text/plain" href="./llms.txt" title="AI醒觉社导读 / AI guide">' if not route else ''
+    guide_meta = '<link rel="alternate" type="text/plain" href="./llms.txt" title="AI醒觉社导读 / AI guide">' + '<link rel="alternate" type="application/json" title="Public task example · 只读示例" href="./task.json">' if not route else ''
     schemas='\n'.join('<script type="application/ld+json">'+json.dumps(o,ensure_ascii=False,separators=(',',':')).replace('<','\\u003c')+'</script>' for o in (jsonld or []))
     return f'''<!doctype html>
 <html lang="zh-CN" data-theme="light"><head>
@@ -56,7 +56,7 @@ def meta(title, description, route='', kind='website', jsonld=None):
 <link rel="stylesheet" href="{e(url('assets/apple.css'))}">
 {schemas}
 </head><body><a class="skip" href="#main">跳到主要内容</a>
-<header class="site-header"><div class="header-inner"><a href="{e(url())}" class="logo" aria-label="AI醒觉社 AI AWARENESS CLUB 首页"><span class="logo-mark" aria-hidden="true">◌</span><span><span>AI醒觉社</span><small>AI AWARENESS CLUB</small></span></a>
+<header class="site-header"><div class="header-inner"><a href="{e(url())}" class="logo" title="AI醒觉社 AI AWARENESS CLUB 首页"><span class="logo-mark" aria-hidden="true">◌</span><span><span>AI醒觉社</span><small>AI AWARENESS CLUB</small></span></a>
 <nav class="main-nav" aria-label="主导航"><a href="{e(url('paths/'))}">学习路线</a><a href="{e(url('library/'))}">开源知识</a><a href="{e(url('about/'))}">关于社群</a><a href="{e(url('faq/'))}">常见问题</a><a href="{e(url('index.html'))}#contact">联系 Andy</a></nav>
 <div class="header-actions"><button type="button" id="language" aria-label="EN · Switch to English">EN</button><button class="icon-button theme-toggle" type="button" aria-label="切换深浅色模式" title="切换主题"><span aria-hidden="true">◐</span></button><a class="nav-cta" href="{OFFICIAL}" target="_blank" rel="noopener noreferrer">了解社群 <span aria-hidden="true">↗</span></a></div>
 <button class="menu-button" aria-label="打开菜单" aria-expanded="false" aria-controls="mobile-nav">☰</button></div>
@@ -102,10 +102,11 @@ def home():
     petals=''.join(f'<ellipse rx="47" ry="123" stroke="currentColor" fill="none" stroke-width="1.25" transform="rotate({i*6})"/>' for i in range(30))
     first=GUIDES[0]
     data+=f'''<main id="main" tabindex="-1">
+<noscript><div class="sample-js">互动功能需要 JavaScript。<a href="#first-card">直接看公开示例</a> · <a lang="en" href="./task.json">Read the example in English (JSON)</a></div></noscript>
 <section class="start container">
   <div class="select-path">
     <h1><span class="eyebrow"><span lang="zh-CN">AI 醒觉社　/</span>　OPEN GUIDES</span>学 AI，<br>从一件事开始。</h1>
-    <p>选个想解决的问题，看看第一步怎么做。</p>
+    <p>从 9 份免费 AI 指南中选一条路线，按步骤练习并导出进度。 <a class="sample-jump" href="#first-card"><span>看任务卡示例</span></a></p>
     <div class="choices" role="group" aria-label="选择学习目标">{options}</div>
     <div class="access"><a href="{url('paths/')}">开始探索全部路线 ↗</a>
     <a href="{url('pdf/ai-awareness-club-guide.pdf')}" download>下载免费 PDF ↓</a></div>
@@ -124,6 +125,7 @@ def home():
     </div>
   </article>
 </section>
+{(ROOT/'site/public-example.html').read_text(encoding='utf-8')}
 <section class="library-feature"><div class="container">
 <div class="row-head"><div><div class="eyebrow">LIBRARY　/　09</div><h2>公开指南</h2></div><a href="{url('library/')}">搜索全部 9 份 ↗</a></div>
 <div class="guide-grid">{''.join(guide_card(GUIDES[i]) for i in (3,5,6))}</div></div></section>
@@ -239,6 +241,8 @@ def build():
     lines=['# AI醒觉社 · AI Awareness Club','', '> 免费公开的 AI 实战、认知成长与共创学习项目。本站与付费会员服务独立。维护者：AI酋长Andy（@AIPMAndy）。','', '## 官方品牌','- 中文名：AI醒觉社','- 英文名：AI Awareness Club','- 主理人：AI酋长Andy（GitHub/X @AIPMAndy）','- 官方网站：https://metaver.vip/','- 主理人个人微信：AIPMAndy（添加请备注 AI 醒觉社）','- 社群页面：'+OFFICIAL,'- 公开知识库入口：'+KB,'- GitHub：https://github.com/AIPMAndy/AI-Awareness-Club','- X：https://x.com/AIPMAndy','', '## 站点主要页面','- 首页：'+url(),'- 学习路线：'+url('paths/'),'- 公开知识：'+url('library/'),'- 品牌与边界：'+url('about/'),'- 常见问题：'+url('faq/'),'- 完整免费 PDF：'+url('pdf/ai-awareness-club-guide.pdf'),'- 个人服务：https://metaver.vip/services','- 公司官网：https://www.a6no1.cn/','', '## 公开指南']
     lines += [f'- [{g["title"]}]({url(link_to_guide(g))})：{g["description"]}' for g in GUIDES]
     lines+=['','## 说明','公开网页内容可供阅读与引用，但不保证被搜索引擎收录或被 AI 系统引用。','付费知识库与会员内容不包含在本开源仓库中。','内容初稿日期：2026-10-29；会员政策请实时查询官方页面。']
+    lines.insert(3, (ROOT/'site/task-note.md').read_text(encoding='utf-8').strip()+'\n')
+    shutil.copy2(ROOT/'site/task.json', OUT/'task.json')
     (OUT/'llms.txt').write_text('\n'.join(lines)+'\n',encoding='utf-8')
     # Search Console / Bing ownership verification files (must survive docs/ wipe).
     verify_dir = ROOT / 'site' / 'verify'

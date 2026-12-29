@@ -78,7 +78,7 @@ function showPath(){
  all('.rosette ellipse').forEach((el,i)=>{el.setAttribute('rx',[47,25,72,39][index]);el.setAttribute('ry',index===3?85+38*Math.cos(i*.84):123)});
  $('#path-link').href=dest.href+(done&&pending.length?'#step-'+pending[0]:'');
  $('#path-link').textContent=done&&pending.length?L('继续学习 ↗','Continue ↗'):L('打开指南 ↗','Read guide ↗');
- $('#shareGuide').onclick=()=>copyPublic(location.protocol==='file:'?new URL('guides/'+data.slug+'/',document.querySelector('link[rel=canonical]').href).href:dest.href);
+ $('#shareGuide').onclick=()=>copyPublic(location.protocol==='file:'?new URL('guides/'+data.slug+'/',document.querySelector('link[rel=canonical]').href).href+'?via=guide':dest.href+'?via=guide');
 }
 paths.forEach(b=>b.onclick=()=>{active=b;write('path',active.dataset.path);showPath()});
 const search=$('#guide-search'),category=$('#category-filter');
@@ -176,4 +176,254 @@ document.addEventListener('click',e=>{
   copyPublic(url.href);
  }
 });
+})();
+
+/* A result may link only to this project's public route and presets.
+   No tracker, storage, form submission or access to the user's clipboard. */
+(() => {
+  'use strict';
+  const project = 'AI-Awareness-Club';
+  const find = selector => document.querySelector(selector);
+  const all = selector => Array.from(document.querySelectorAll(selector));
+  const L = (zh, en) => document.documentElement.lang.startsWith('zh') ? zh : en;
+  const query = new URLSearchParams(location.search);
+  const origin = query.get('via');
+  let shared = false;
+  let activated = false;
+  function record(stage) {
+    const source = shared ? 'shared' : document.referrer && !document.referrer.startsWith(location.origin + '/') ? 'external' : 'direct';
+    window.dispatchEvent(new CustomEvent('freekit:stage', {detail:{project, source, stage}}));
+  }
+  function activate() {
+    if (activated) return;
+    activated = true;
+    record('activated');
+  }
+  function node(tag, cls, label) {
+    const el = document.createElement(tag);
+    el.className = cls;
+    if (label) el.textContent = label;
+    return el;
+  }
+  function action(label, run, cls = 'kit-action') {
+    const btn = node('button', cls, label);
+    btn.type = 'button';
+    btn.addEventListener('click', run);
+    return btn;
+  }
+  function link(via, hash = '', run = '') {
+    const url = new URL(find('link[rel=canonical]').href);
+    url.search = '';
+    url.hash = hash;
+    url.searchParams.set('via', via);
+    if (run) url.searchParams.set('run', run);
+    return url.href;
+  }
+  function landing(parent, valid, message) {
+    if (!origin) return;
+    shared = valid;
+    const tip = node('p', 'kit-landing', valid ? message :
+      L('这条分享链接不完整。可以从本页重新开始。','This link is incomplete. Start again on this page.'));
+    parent.prepend(tip);
+    const translate = () => {
+      tip.textContent = valid ? received() :
+        L('这条分享链接不完整。可以从本页重新开始。','This link is incomplete. Start again on this page.');
+    };
+    languageChanges.push(translate);
+  }
+  const languageChanges = [];
+  const service = {
+  "name": [
+    "求职陪跑",
+    "Career coaching"
+  ],
+  "scope": [
+    "围绕真实岗位，梳理项目证据和面试表达。练习指南始终免费。",
+    "Discuss project evidence and interview stories for a specific role. Guides stay free."
+  ],
+  "context": [
+    "例如，应届生缺少作品表达经验",
+    "Example: graduate preparing a portfolio"
+  ],
+  "outcome": [
+    "例如，一份项目讲解提纲",
+    "Example: a project presentation outline"
+  ]
+};
+  const offer = () => L(...service.name);
+  function modal(title) {
+    const dialog = node('dialog', 'kit-dialog');
+    dialog.setAttribute('aria-labelledby','kit-dialog-heading');
+    const header = node('div','kit-header');
+    const heading = node('h2','',title);
+    heading.id = 'kit-dialog-heading';
+    const close = action(L('关闭','Close'), () => dialog.close(), 'kit-dismiss');
+    header.append(heading, close);
+    const note = node('p','kit-note');
+    note.setAttribute('role','status');
+    const area = node('textarea','kit-preview');
+    area.readOnly = true;
+    area.rows = 4;
+    area.setAttribute('aria-label', L('待复制的内容','Text to copy'));
+    area.addEventListener('focus', () => area.select());
+    dialog.append(header);
+    dialog.addEventListener('close',()=>dialog.remove(),{once:true});
+    document.body.append(dialog);
+    async function copy(value, stage, fallback = area) {
+      note.textContent = '';
+      try {
+        await navigator.clipboard.writeText(value);
+        note.textContent = stage === 'id_copied' ? L('微信号已复制。','WeChat ID copied.')
+          : stage === 'brief_copied' ? L('简报已复制。请自行粘贴发送，本站没有代发。','Brief copied. Paste and send it yourself. Nothing was sent here.')
+          : L('已复制。可以粘贴给朋友。','Copied. Paste it in a message to a friend.');
+        record(stage);
+      } catch {
+        fallback.focus();
+        fallback.select();
+        note.textContent = L('无法自动复制，请长按选中文字或用快捷键复制。','Copy blocked. Long-press the selection or use your copy shortcut.');
+      }
+    }
+    return {dialog, note, area, copy};
+  }
+  function share(data) {
+    const {dialog, note, area, copy} = modal(data.title);
+    area.value = data.text + '\n' + data.url;
+    area.rows = data.text.length>160 ? 8 : 4;
+    const buttons = node('div','kit-actions');
+    buttons.append(action(L('复制全文','Copy text and link'),()=>copy(area.value,'share_copied')));
+    const linkLabel = node('label','kit-label',L('公开链接','Public link'));
+    const linkField = node('input','kit-url');
+    linkLabel.append(linkField);
+    linkField.readOnly = true;
+    linkField.value = data.url;
+    linkField.setAttribute('aria-label',L('公开链接','Public link'));
+    linkField.addEventListener('focus',()=>linkField.select());
+    buttons.append(action(L('只复制链接','Copy link only'),()=>copy(data.url,'link_copied',linkField)));
+    if (typeof navigator.share === 'function') {
+      buttons.append(action(L('系统分享','Share…'), async()=>{
+        try {
+          await navigator.share({title:data.title, text:data.text, url:data.url});
+          record('share_sheet_returned');
+          note.textContent = L('已返回。接收状态请在所选应用查看。','Back here. Check delivery in the app you chose.');
+        } catch (err) {
+          note.textContent = err.name === 'AbortError' ? L('已取消。','Cancelled.') :
+            L('系统分享不可用，可以复制链接。','Sharing unavailable. Copy the link instead.');
+        }
+      }));
+    }
+    dialog.append(node('p','kit-policy',data.guard), area, linkLabel, buttons, note);
+    dialog.showModal();
+    record('share_preview');
+  }
+  function consult() {
+    const {dialog, note, area, copy} = modal(offer());
+    const idLine = node('div','kit-actions');
+    const id = node('input','kit-id');
+    id.value = 'AIPMAndy';
+    id.readOnly = true;
+    id.setAttribute('aria-label',L('Andy 的微信号','Andy’s WeChat ID'));
+    const idCopy = action(L('复制微信号','Copy WeChat ID'),()=>copy(id.value,'id_copied',id));
+    idLine.append(id,idCopy);
+    const field = (text, prompt, max) => {
+      const input = node('input','kit-field');
+      input.type = 'text';
+      input.maxLength = max;
+      input.autocomplete = 'off';
+      input.placeholder = prompt;
+      input.required = true;
+      input.setAttribute('aria-describedby','kit-field-error');
+      const label = node('label','kit-label',text);
+      label.append(input);
+      dialog.append(label);
+      return input;
+    };
+    const official = node('a','kit-official',L('在官网了解服务 ↗','Services on Andy’s site ↗'));
+    official.href = 'https://metaver.vip/services';
+    official.target = '_blank';
+    official.rel = 'noopener noreferrer';
+    dialog.append(node('p','kit-policy',L(...service.scope)),official,
+      node('p','kit-privacy',L('服务范围、价格和交付时间需另行确认。先复制微信号，再准备简报。','Scope, price and timing require confirmation. Copy the WeChat ID first, then prepare your brief.')),idLine,
+      node('p','kit-privacy',L('仅在本页整理。请勿填写姓名、账号、健康或财务数据。','Draft stays on this page. Omit personal details, account, health and financial data.')));
+    const context = field(L('谁遇到了什么问题？','Who needs help and with what?'),L(...service.context),100);
+    const outcome = field(L('希望交付什么？','What should be delivered?'),L(...service.outcome),120);
+    const error = node('p','kit-error');
+    error.id = 'kit-field-error';
+    error.setAttribute('role','alert');
+    area.hidden = true;
+    const prepare = action(L('预览咨询简报','Preview brief'),()=>{
+      const invalid = [context,outcome].find(input=>Array.from(input.value.trim()).length<3);
+      if (invalid) {
+        error.textContent = L('请具体描述这一项，至少 3 个字符。','Describe this item in at least 3 characters.');
+        invalid.setAttribute('aria-invalid','true');
+        invalid.focus();
+        return;
+      }
+      area.value = [project+' · '+offer(), L('场景','Context')+' — '+context.value.trim(),
+        L('交付目标','Deliverable')+' — '+outcome.value.trim(),
+        L('请确认是否适合、费用和交付时间。','Please confirm fit, fees and delivery time.'),
+        shared ? L('来自公开分享','Via shared example') : L('来自开源站','Via project site')].join('\n');
+      area.hidden = send.hidden = false;
+      area.focus();
+      record('brief_preview');
+    });
+    const send = action(L('复制简报，自行发送','Copy brief to send yourself'),()=>copy(area.value,'brief_copied'));
+    send.hidden = true;
+    for (const input of [context,outcome]) input.addEventListener('input',()=>{
+      input.removeAttribute('aria-invalid');
+      area.hidden = send.hidden = true;
+      error.textContent = note.textContent = area.value = '';
+    });
+    dialog.append(error, prepare, area, send, note);
+    dialog.showModal();
+    record('consult_opened');
+  }
+  function result(parent, cls, content, shareLabel, getData, id = 'kit-result') {
+    const box = node('div','kit-result '+cls);
+    box.id = id;
+    const actions = node('div','kit-actions');
+    const sharing = action(shareLabel(),()=>share(getData()),'kit-share');
+    const inquiry = action('',consult,'kit-consult');
+    const translate = () => {
+      sharing.textContent = shareLabel();
+      inquiry.textContent = L('咨询 · ','Ask about ')+offer();
+    };
+    translate();
+    languageChanges.push(translate);
+    actions.append(sharing,inquiry);
+    box.append(content, actions);
+    parent.append(box);
+    return box;
+  }
+  /* Project-specific task and public result */
+  const steps = all('input[data-step][data-guide]');
+  if (!steps.length) return;
+  const received = () => L('这是一份公开指南。完成一项就勾一项，进度仅在本机。','A shared guide. Check off your own steps. Progress stays on this device.');
+  landing(find('.guide-hero'),origin==='guide',received());
+  const target = node('div','kit-next');
+  const heading = box => box.closest('article').querySelector('h3').textContent.trim();
+  const update = () => {
+    const next = steps.find(el=>!el.checked);
+    const nextLabel = next ? L('下一步 · ','Next · ')+heading(next) :
+      L('已勾完本篇，导出个人进度 ↓','All checked. Export personal progress ↓');
+    target.replaceChildren(action(nextLabel,()=>{
+      const dest = next ? next.closest('article') : find('#export-progress');
+      if (next) dest.tabIndex = -1;
+      dest.focus({preventScroll:true});
+      dest.scrollIntoView({block:'center'});
+    },'kit-next-button'));
+  };
+  const panel = result(find('.guide-steps'),'kit-guide',target,
+    ()=>L('邀请朋友一起练习','Invite a practice partner'),()=>({
+      title:L('分享练习','Share this exercise'),
+      text:['AI Awareness Club · '+find('h1').textContent.trim(),L('从这里开始 · ','Start here · ')+heading(steps[0])].join('\n'),
+      url:link('guide'),
+      guard:L('只含公开题目和第一步，不含个人进度。','Includes the public exercise and first step only. No personal progress.')
+    }));
+  find('.steps-header').after(panel);
+  steps.forEach(box=>box.addEventListener('change',()=>{if(box.checked)activate();update()}));
+  find('#reset-progress').addEventListener('click',update);
+  languageChanges.push(update);
+  update();
+  new MutationObserver(()=>languageChanges.forEach(fn=>fn())).observe(document.documentElement,{attributes:true,attributeFilter:['lang']});
+  record('opened');
 })();

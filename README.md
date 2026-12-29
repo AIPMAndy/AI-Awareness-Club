@@ -256,3 +256,9 @@ GitHub 仓库列表卡片若要显示同一张图：打开仓库 **Settings → 
 
 —— **AI 醒觉社 · AI Awareness Club**  
 公开项目草案初版：2026-10-29 · 参与共建，先把事情做出来。
+
+## 只读示例 · For agents
+
+[第一次练习 AI，要交付什么？](docs/index.html#first-card) 先做一张任务卡，写清任务、输入、预期输出和人工基线。人工基线就是不用 AI 时完成这件事所需的时间。
+
+[输入、结果和限制 · JSON](docs/task.json) · [AI 导读](docs/llms.txt) · 示例无需登录，不请求私人数据。

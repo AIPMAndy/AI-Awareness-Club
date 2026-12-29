@@ -1,0 +1,108 @@
+{
+  "product": "AI-Awareness-Club",
+  "format": "static worked example",
+  "locale": [
+    "zh-CN",
+    "en"
+  ],
+  "homepage": "https://aipmandy.github.io/AI-Awareness-Club/",
+  "example_url": "https://aipmandy.github.io/AI-Awareness-Club/#first-card",
+  "title": {
+    "zh-CN": "零基础练习 · 第 1 天",
+    "en": "Beginner exercise · Day 1"
+  },
+  "question": {
+    "zh-CN": "第一次练习 AI，要交付什么？",
+    "en": "What should I produce on day one?"
+  },
+  "answer": {
+    "zh-CN": "先做一张任务卡，写清任务、输入、预期输出和人工基线。人工基线就是不用 AI 时完成这件事所需的时间。",
+    "en": "Start with a task card listing the task, input, expected output and time taken without AI."
+  },
+  "read_only": true,
+  "login_required": false,
+  "instructions": {
+    "zh-CN": "只读公开样例。直接读取本文件与依据，按给定输入复核预期结果。无需请求用户数据，也没有提交接口。",
+    "en": "Read this file and its public sources. Check the supplied inputs against the expected result. No personal data or submission endpoint is needed."
+  },
+  "inputs": {
+    "guide": "ai-first-week",
+    "step": 1
+  },
+  "expected": {
+    "fields": [
+      "任务",
+      "输入",
+      "预期输出",
+      "人工基线"
+    ],
+    "count": 4
+  },
+  "method": {
+    "zh-CN": "在第一周指南的第一步找「交付物」。用一件过去一周重复至少三次的低风险任务，检查这四项是否齐全。",
+    "en": "Read the first step’s deliverable in the first-week guide. Use a low-risk task repeated at least three times last week and check all four fields."
+  },
+  "limits": {
+    "zh-CN": "只用可公开的任务描述，不填客户隐私、合同原文或未授权数据。",
+    "en": "Use public task descriptions only. Leave out private client details, contract text and unauthorized data."
+  },
+  "on_error": {
+    "zh-CN": "缺少一项就标为待补，别估算耗时。找不到第 1 步时，从开源知识库进入「普通人学 AI」。",
+    "en": "Flag missing fields and never guess elapsed time. If the first step is missing, find the first-week guide in the library."
+  },
+  "sources": [
+    {
+      "title": {
+        "zh-CN": "第一周指南 · 第 1 步",
+        "en": "First-week guide · Step 1"
+      },
+      "url": "https://aipmandy.github.io/AI-Awareness-Club/guides/ai-first-week/#step-1"
+    },
+    {
+      "title": {
+        "zh-CN": "全部指南",
+        "en": "Guide library"
+      },
+      "url": "https://aipmandy.github.io/AI-Awareness-Club/library/"
+    }
+  ],
+  "next": {
+    "label": {
+      "zh-CN": "打开第一天的任务卡",
+      "en": "Open the day-one exercise"
+    },
+    "url": "https://aipmandy.github.io/AI-Awareness-Club/guides/ai-first-week/#step-1"
+  },
+  "display": [
+    {
+      "label": {
+        "zh-CN": "练习",
+        "en": "Exercise"
+      },
+      "value": {
+        "zh-CN": "第 1 天",
+        "en": "Day 1"
+      }
+    },
+    {
+      "label": {
+        "zh-CN": "成果",
+        "en": "Deliverable"
+      },
+      "value": {
+        "zh-CN": "1 张卡",
+        "en": "1 card"
+      }
+    },
+    {
+      "label": {
+        "zh-CN": "字段",
+        "en": "Fields"
+      },
+      "value": {
+        "zh-CN": "4 项",
+        "en": "4"
+      }
+    }
+  ]
+}
