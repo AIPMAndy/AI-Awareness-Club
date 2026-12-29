@@ -110,7 +110,7 @@ def make_html(guides, faqs):
         "<div class='ink'></div><h1>把 AI 变成<br>真实、可检验的行动。</h1>",
         "<p class='subtitle'>AI 醒觉社 · 九条免费实战指南</p>",
         "<p>从 AI 入门、职业转型、个人 IP 到管理者 AI 实战。<br>不是结果保证，而是一份可以拿去做的行动手册。</p>",
-        "<div class='cover-bottom'>作者 / 维护者：AI 酋长 Andy（AIPMAndy）<br>",
+        "<div class='cover-bottom'>作者 / 维护者：AI酋长Andy（AIPMAndy）<br>",
         "公开内容初稿：", DRAFT_DATE, " · 版本：源文件同步版<br>",
         "微信：AIPMAndy · ", '<a href="https://metaver.vip/">个人官网</a>', " · ",
         '<a href="https://www.a6no1.cn/">星觉科技官网</a>', "</div></section>",

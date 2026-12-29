@@ -1,8 +1,8 @@
 # AI醒觉社 · AI Awareness Club
 
-> AI醒觉社（AI Awareness Club）是 AI 酋长 Andy（GitHub/X @AIPMAndy）维护的免费开源 AI 学习站。9 条实战指南、14 个独立网页、行动清单与进度导出；覆盖 AI 入门、求职转型、副业、个人 IP、管理者试点、Agent 与认知成长。公开资料与付费会员服务独立；会员政策以官网为准。
+> AI醒觉社（AI Awareness Club）是 AI酋长Andy（GitHub/X @AIPMAndy）维护的免费开源 AI 学习站。9 条实战指南、14 个独立网页、行动清单与进度导出；覆盖 AI 入门、求职转型、副业、个人 IP、管理者试点、Agent 与认知成长。公开资料与付费会员服务独立；会员政策以官网为准。
 
-作者 / 实体：AI 酋长 Andy · AI醒觉社 · GitHub https://github.com/AIPMAndy · X https://x.com/AIPMAndy · 官网 https://metaver.vip/ · 社群 https://metaver.vip/community · 知识库 https://kb.metaver.vip/
+作者 / 实体：AI酋长Andy · AI醒觉社 · GitHub https://github.com/AIPMAndy · X https://x.com/AIPMAndy · 官网 https://metaver.vip/ · 社群 https://metaver.vip/community · 知识库 https://kb.metaver.vip/
 
 ## Docs
 
@@ -31,7 +31,7 @@
 - [LICENSE (代码 MIT)](https://github.com/AIPMAndy/AI-Awareness-Club/blob/main/LICENSE)
 - [LICENSE-CONTENT (内容 CC BY 4.0)](https://github.com/AIPMAndy/AI-Awareness-Club/blob/main/LICENSE-CONTENT.md)
 - [Author on GitHub](https://github.com/AIPMAndy)
-- [AI 酋长 Andy 官网](https://metaver.vip/)
+- [AI酋长Andy 官网](https://metaver.vip/)
 
 ## 说明
 
