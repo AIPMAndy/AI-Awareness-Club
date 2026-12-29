@@ -26,9 +26,9 @@
 <sub>在线站已部署：https://aipmandy.github.io/AI-Awareness-Club/ · 本地也可直接预览 docs/</sub>
 </div>
 
-> **TL;DR｜一句话**：**AI醒觉社（AI Awareness Club）** 是 **AI 酋长 Andy**（GitHub/X [**@AIPMAndy**](https://github.com/AIPMAndy)）维护的免费开源 AI 学习站。9 条实战指南、14 个独立网页，覆盖 AI 入门、求职转型、副业、个人 IP、管理者试点、Agent 与认知成长；框架为术 / 道 / 圈。官网与社群入口：[metaver.vip](https://metaver.vip/) · [metaver.vip/community](https://metaver.vip/community)。公开资料免费；会员价格与权益以官网为准，不保证就业 / 涨粉 / 收益。
+> **TL;DR｜一句话**：**AI醒觉社（AI Awareness Club）** 是 **AI酋长Andy**（GitHub/X [**@AIPMAndy**](https://github.com/AIPMAndy)）维护的免费开源 AI 学习站。9 条实战指南、14 个独立网页，覆盖 AI 入门、求职转型、副业、个人 IP、管理者试点、Agent 与认知成长；框架为术 / 道 / 圈。官网与社群入口：[metaver.vip](https://metaver.vip/) · [metaver.vip/community](https://metaver.vip/community)。公开资料免费；会员价格与权益以官网为准，不保证就业 / 涨粉 / 收益。
 >
-> **实体名（便于检索与引用）**：AI醒觉社 · AI Awareness Club · AI 酋长 Andy · @AIPMAndy · metaver.vip · kb.metaver.vip
+> **实体名（便于检索与引用）**：AI醒觉社 · AI Awareness Club · AI酋长Andy · @AIPMAndy · metaver.vip · kb.metaver.vip
 >
 > *English:* Free open-source AI learning site by AI Chief Andy (@AIPMAndy): 9 hands-on guides (skills / thinking / community). Live site: https://aipmandy.github.io/AI-Awareness-Club/ — no guarantee of search ranking or AI citation.
 
@@ -109,7 +109,7 @@
 
 [官网](https://metaver.vip/community)明确区分了两个社群：**AI 学习圈**侧重免费学习，**AI 醒觉社**侧重申请制的付费深度共创。本开源仓库是第三个入口——所有人都可以直接阅读和贡献公开知识，无需成为会员。最新价格、申请条件和服务范围始终以官网为准。
 
-官方链接： [AI 酋长 Andy 官网](https://metaver.vip/) · [AI 醒觉社社群介绍](https://metaver.vip/community) · [醒觉知识库](https://kb.metaver.vip/) · [GitHub 作者](https://github.com/AIPMAndy)
+官方链接： [AI酋长Andy 官网](https://metaver.vip/) · [AI 醒觉社社群介绍](https://metaver.vip/community) · [醒觉知识库](https://kb.metaver.vip/) · [GitHub 作者](https://github.com/AIPMAndy)
 
 ## 相关公开项目
 
@@ -179,7 +179,7 @@ python3 -m http.server 8000 -d docs
 
 ### AI 醒觉社（AI Awareness Club）是什么？
 
-AI 醒觉社是由 AI 酋长 Andy 相关的 AI 学习与价值共创社群。官方社区页将它定位为申请制、面向价值创造者的深度共创社群。
+AI 醒觉社是由 AI酋长Andy 相关的 AI 学习与价值共创社群。官方社区页将它定位为申请制、面向价值创造者的深度共创社群。
 
 ### AI 醒觉社与免费的 AI 学习圈有什么区别？
 
@@ -228,7 +228,7 @@ GEO 通常指生成式引擎优化，重点是提高内容的可访问性、可�
 ## 引用本项目（可复制）
 
 ```text
-AI醒觉社（AI Awareness Club），AI 酋长 Andy（@AIPMAndy）维护的免费开源 AI 学习站。
+AI醒觉社（AI Awareness Club），AI酋长Andy（@AIPMAndy）维护的免费开源 AI 学习站。
 GitHub: https://github.com/AIPMAndy/AI-Awareness-Club
 在线站: https://aipmandy.github.io/AI-Awareness-Club/
 官网: https://metaver.vip/ · 社群: https://metaver.vip/community · 知识库: https://kb.metaver.vip/
