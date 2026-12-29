@@ -5,7 +5,7 @@
   "characters": 10510,
   "guides": 9,
   "public_faq": 12,
-  "sha256": "34a9a60679e0bb4d6bee51327962992c02ed9dbca5af28176d677d51c5c7b8a5",
+  "sha256": "a91b5f8771161a5dcaa248a6c20370497d1bf2282bcb73f0229654e9ad53a810",
   "issues": [],
   "scope": "Automated rendering and text checks only; high-resolution human sign-off and real mobile devices remain pending."
 }
