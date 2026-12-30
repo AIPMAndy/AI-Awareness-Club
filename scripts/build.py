@@ -212,7 +212,7 @@ def build():
     translations=json.loads((ROOT/'site/english.json').read_text(encoding='utf-8'))
     for a in ASSETS.iterdir():
         if a.is_file():shutil.copy2(a,OUT/'assets'/a.name)
-    pages={'':home(),'library/':library(),'paths/':paths(),'about/':about(),'faq/':faqs()}
+    pages={'':home().replace('</body>', '<script data-aw="pv-v1">\n(() => {\n if (location.origin!==\'https://aipmandy.github.io\' || top!==self || window.__awVisible || navigator.doNotTrack===\'1\' || navigator.globalPrivacyControl || navigator.webdriver) return;\n const path=\'/AI-Awareness-Club/\';\n if (path===\'/\' ? ![\'/\',\'/index.html\'].includes(location.pathname) : !location.pathname.startsWith(path)) return;\n window.__awVisible=true;\n let sent=false;\n function show(){\n  if(sent || document.visibilityState!==\'visible\' || document.prerendering)return;\n  requestAnimationFrame(()=>requestAnimationFrame(()=>{\n   if(sent || document.visibilityState!==\'visible\' || document.prerendering)return;\n   sent=true;\n   document.removeEventListener(\'visibilitychange\',show);\n   fetch(\'https://metaver.vip/api/analytics/collect\',{method:\'POST\',credentials:\'omit\',referrerPolicy:\'no-referrer\',keepalive:true,body:JSON.stringify({type:\'PAGE_VIEW\',path,target:\'pages:visible-v1\'})}).catch(()=>{});\n  }));\n }\n document.addEventListener(\'visibilitychange\',show);\n show();\n})();\n</script>\n</body>'),'library/':library(),'paths/':paths(),'about/':about(),'faq/':faqs()}
     pages.update({link_to_guide(g):guide(g) for g in GUIDES})
     for route,source in pages.items():
         d=OUT/route
