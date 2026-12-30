@@ -243,6 +243,7 @@ def build():
     lines+=['','## 说明','公开网页内容可供阅读与引用，但不保证被搜索引擎收录或被 AI 系统引用。','付费知识库与会员内容不包含在本开源仓库中。','内容初稿日期：2026-10-29；会员政策请实时查询官方页面。']
     lines.insert(3, (ROOT/'site/task-note.md').read_text(encoding='utf-8').strip()+'\n')
     shutil.copy2(ROOT/'site/task.json', OUT/'task.json')
+    lines += ['', '## 机器可读资源 / Machine-readable', '', '- [全站目录 catalog.json](https://aipmandy.github.io/catalog.json)：全部开源手册与免费工具入口（名称、用途、链接）。', '- [AI 使用指南 AGENTS.md](https://aipmandy.github.io/AGENTS.md)：给 AI Agent 的事实、用法与引用规则。']
     (OUT/'llms.txt').write_text('\n'.join(lines)+'\n',encoding='utf-8')
     # Search Console / Bing ownership verification files (must survive docs/ wipe).
     verify_dir = ROOT / 'site' / 'verify'
